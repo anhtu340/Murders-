@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lá'spa · Combo 6M</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --forest:#2E4636; --forest-2:#3D5A46; --sage:#9DB29A; --sage-soft:#DCE5D6;
+    --cream:#F7F0E4; --paper:#FFFBF4; --ink:#2B2A26; --muted:#6B6A60;
+    --clay:#C77D5B; --rose:#B4566A; --pomelo:#8E9A35; --gold:#C9A25A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-variant-numeric:lining-nums;width:1080px;height:1350px;overflow:hidden;background:var(--cream);
+       font-family:'Be Vietnam Pro',sans-serif;color:var(--ink)}
+  .poster{position:relative;width:1080px;height:1350px;overflow:hidden;
+          background:radial-gradient(ellipse at 50% 30%, #FBF6EC 0%, var(--cream) 65%, #EFE5D3 100%)}
+  .grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;pointer-events:none}
+  .deco{position:absolute;pointer-events:none}
+
+  /* ---------- header ---------- */
+  header{position:relative;text-align:center;padding-top:62px}
+  .brand{display:inline-flex;align-items:baseline;font-family:'Playfair Display',serif;
+         font-weight:800;font-size:58px;color:var(--forest);letter-spacing:.5px}
+  .brand .a{position:relative;display:inline-block}
+  .brand .a svg{position:absolute;left:62%;top:2px;width:28px;height:28px;transform:translateX(-50%) rotate(-48deg)}
+  .brand .spa{font-weight:600;font-style:italic;color:var(--forest-2)}
+  .addr{margin-top:6px;font-size:17px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+  .hero{position:relative;margin-top:34px;text-align:center}
+  .invite{font-size:26px;color:var(--forest-2);font-weight:500}
+  .invite b{font-weight:700;color:var(--forest)}
+  .title{position:relative;display:inline-block;margin-top:2px;height:200px}
+  .title .combo{position:absolute;left:-196px;top:40px;font-family:'Dancing Script',cursive;font-weight:700;
+                font-size:74px;color:var(--clay);transform:rotate(-10deg)}
+  .title .big{font-family:'Playfair Display',serif;font-weight:800;font-size:210px;line-height:200px;
+              color:var(--forest);letter-spacing:-4px}
+  .title .stamp{position:absolute;right:-142px;top:40px;width:128px;height:128px}
+  .sub{margin-top:-4px;font-family:'Playfair Display',serif;font-style:italic;font-size:30px;color:var(--ink)}
+  .sub span{color:var(--clay)}
+  .sub i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage);
+         vertical-align:middle;margin:0 16px;transform:translateY(-3px)}
+
+  /* ---------- cards ---------- */
+  .cards{display:flex;justify-content:center;gap:28px;margin-top:40px;padding:0 54px}
+  .card{--c:var(--clay);position:relative;flex:1;height:612px;background:var(--paper);
+        border-radius:150px 150px 26px 26px;padding:34px 28px 28px;text-align:center;
+        box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -22px rgba(46,70,54,.45);
+        display:flex;flex-direction:column;align-items:center}
+  .card::before{content:"";position:absolute;inset:10px;border:1.5px solid var(--c);opacity:.38;
+                border-radius:140px 140px 18px 18px;pointer-events:none}
+  .card.rose{--c:var(--rose)} .card.pomelo{--c:var(--pomelo)}
+  .num{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:var(--c);letter-spacing:2px}
+  .icon{width:132px;height:132px;margin-top:8px;border-radius:50%;
+        background:color-mix(in srgb,var(--c) 13%,var(--paper));display:grid;place-items:center}
+  .icon svg{width:98px;height:98px}
+  .name{margin-top:18px;font-family:'Playfair Display',serif;font-weight:700;font-style:italic;
+        font-size:42px;line-height:1.05;color:var(--c)}
+  .time{margin-top:12px;display:inline-block;padding:5px 16px;border-radius:30px;font-size:16px;font-weight:600;
+        letter-spacing:1.5px;text-transform:uppercase;color:var(--c);
+        background:color-mix(in srgb,var(--c) 12%,transparent)}
+  .desc{margin-top:16px;font-size:20.5px;line-height:1.5;color:#45443d}
+  .price{margin-top:auto;width:100%;padding-top:16px;border-top:1.5px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+  .price small{display:block;font-family:'Dancing Script',cursive;font-weight:600;font-size:30px;color:var(--muted);line-height:1}
+  .price strong{font-family:'Playfair Display',serif;font-weight:800;font-size:72px;line-height:1;color:var(--ink)}
+  .price strong em{font-style:normal;font-size:40px;color:var(--c);margin-left:2px}
+
+  /* ---------- footer ---------- */
+  footer{position:absolute;left:0;right:0;bottom:0;height:178px;background:var(--forest);color:var(--cream);
+         display:flex;align-items:center;justify-content:space-between;padding:0 66px}
+  footer::before{content:"";position:absolute;left:0;right:0;top:-26px;height:28px;
+    background:radial-gradient(circle at 26px 30px,var(--forest) 25px,transparent 26px) 0 0/52px 28px repeat-x}
+  .apply{font-size:19px;letter-spacing:3px;text-transform:uppercase;color:var(--sage)}
+  .apply-main{margin-top:6px;font-family:'Playfair Display',serif;font-size:36px;font-weight:600;line-height:1.15}
+  .apply-main em{font-style:italic;color:#F2C9A8}
+  .cta{text-align:right}
+  .cta .label{font-family:'Dancing Script',cursive;font-size:36px;font-weight:700;color:#F2C9A8;line-height:1}
+  .cta .phone{display:flex;align-items:center;gap:14px;margin-top:8px;font-weight:700;font-size:44px;letter-spacing:1px}
+  .cta .phone svg{width:40px;height:40px}
+</style>
+</head>
+<body>
+<!-- Hand-built SVG symbols, reused across the poster (no generated imagery) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 100 40">
+      <path d="M2 20 C25 -2 70 -4 98 20 C70 44 25 42 2 20Z" fill="currentColor"/>
+      <path d="M4 20 C35 18 65 18 96 20" stroke="rgba(255,255,255,.45)" stroke-width="1.6" fill="none"/>
+      <path d="M30 19 L42 9 M50 19 L62 8 M70 19 L80 11 M30 21 L42 31 M50 21 L62 32 M70 21 L80 29"
+            stroke="rgba(255,255,255,.3)" stroke-width="1.2" fill="none"/>
+    </symbol>
+    <symbol id="branch" viewBox="0 0 300 300">
+      <path d="M20 290 C80 220 150 160 290 20" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <use href="#leaf" x="60" y="200" width="90" height="36" transform="rotate(-120 60 218)"/>
+      <use href="#leaf" x="84" y="205" width="90" height="36" transform="rotate(-15 84 223)"/>
+      <use href="#leaf" x="115" y="150" width="95" height="38" transform="rotate(-125 115 169)"/>
+      <use href="#leaf" x="140" y="152" width="95" height="38" transform="rotate(-20 140 171)"/>
+      <use href="#leaf" x="175" y="95" width="85" height="34" transform="rotate(-130 175 112)"/>
+      <use href="#leaf" x="198" y="98" width="85" height="34" transform="rotate(-25 198 115)"/>
+      <use href="#leaf" x="250" y="40" width="70" height="28" transform="rotate(-55 250 54)"/>
+    </symbol>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .55 0"/></filter>
+  </defs>
+</svg>
+
+<div class="poster">
+  <svg class="grain" width="1080" height="1350"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+
+  <!-- corner botanicals -->
+  <svg class="deco" style="right:-50px;top:-40px;width:330px;height:330px;color:#B9CBB3;transform:rotate(180deg) scaleX(-1)"><use href="#branch"/></svg>
+  <svg class="deco" style="left:-70px;top:170px;width:260px;height:260px;color:#D9E2D2;transform:rotate(15deg)"><use href="#branch"/></svg>
+  <svg class="deco" style="right:-60px;top:430px;width:200px;height:200px;color:#E8D3C2;transform:rotate(200deg)"><use href="#branch"/></svg>
+
+  <header>
+    <div class="brand">L<span class="a">a<svg viewBox="0 0 100 40" style="color:#7E9C6E"><use href="#leaf"/></svg></span><span class="spa">'spa</span></div>
+    <div class="addr">12 Nguyễn An Ninh</div>
+  </header>
+
+  <section class="hero">
+    <div class="invite">Hãy đến <b>Lá</b> để tận hưởng combo 6M nhé bạn</div>
+    <div class="title">
+      <span class="combo">Combo</span>
+      <span class="big">6M</span>
+      <!-- circular stamp -->
+      <svg class="stamp" viewBox="0 0 128 128">
+        <defs><path id="ring" d="M64 64 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+        <circle cx="64" cy="64" r="60" fill="none" stroke="#C77D5B" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <text font-family="Be Vietnam Pro" font-weight="600" font-size="12.5" letter-spacing="1.6" fill="#C77D5B">
+          <textPath href="#ring">MỀM MỊN · MƯỚT MÁT · MƯỢT MÀ ·</textPath></text>
+        <g transform="translate(64 64) rotate(-35)"><use href="#leaf" x="-26" y="-10" width="52" height="21" style="color:#7E9C6E"/></g>
+      </svg>
+    </div>
+    <div class="sub">Mềm mịn<i></i>Mướt mát<i></i>Mượt mà</div>
+  </section>
+
+  <section class="cards">
+    <!-- 01 Mềm Mịn -->
+    <article class="card">
+      <div class="num">— 01 —</div>
+      <div class="icon">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#C77D5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 14 C50 14 24 46 24 62 a26 26 0 0 0 52 0 C76 46 50 14 50 14Z" fill="#F4DDCF"/>
+          <path d="M37 64 a13 13 0 0 0 13 12"/>
+          <circle cx="72" cy="24" r="3" fill="#C77D5B" stroke="none"/>
+          <circle cx="82" cy="36" r="2" fill="#C77D5B" stroke="none"/>
+          <path d="M20 26 l4 4 m0 -4 l-4 4" />
+        </svg>
+      </div>
+      <h2 class="name">Mềm Mịn</h2>
+      <div class="time">60 phút</div>
+      <p class="desc">Chăm sóc da chuyên sâu, cho bạn cảm giác mềm mịn khi chạm vào.</p>
+      <div class="price"><small>chỉ với</small><strong>140<em>K</em></strong></div>
+    </article>
+
+    <!-- 02 Mướt Mát -->
+    <article class="card rose">
+      <div class="num">— 02 —</div>
+      <div class="icon">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#B4566A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 58 C30 58 24 44 28 32 C36 36 42 34 50 26 C58 34 64 36 72 32 C76 44 70 58 50 58Z" fill="#F1D3D8"/>
+          <path d="M50 26 C44 32 44 42 50 46 C56 42 56 32 50 26"/>
+          <path d="M40 40 C44 48 56 48 60 40"/>
+          <path d="M50 58 L50 90"/>
+          <path d="M50 74 C40 72 34 66 32 60 C42 60 48 66 50 74Z" fill="#C9D6B9" stroke="#7E9C6E"/>
+          <path d="M50 82 C60 80 66 74 68 68 C58 68 52 74 50 82Z" fill="#C9D6B9" stroke="#7E9C6E"/>
+        </svg>
+      </div>
+      <h2 class="name">Mướt Mát</h2>
+      <div class="time">60 – 90 phút</div>
+      <p class="desc">Massage body và cổ vai gáy giải phóng đau mỏi, sảng khoái với tinh dầu hương hoa hồng.</p>
+      <div class="price"><small>chỉ với</small><strong>230<em>K</em></strong></div>
+    </article>
+
+    <!-- 03 Mượt Mà -->
+    <article class="card pomelo">
+      <div class="num">— 03 —</div>
+      <div class="icon">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#8E9A35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="50" cy="54" r="32" fill="#E9EBC6"/>
+          <circle cx="50" cy="54" r="24" fill="#F6E3C7" stroke="#C9A25A" stroke-width="2"/>
+          <g stroke="#C9A25A" stroke-width="2">
+            <path d="M50 54 L50 30"/><path d="M50 54 L70.8 42"/><path d="M50 54 L70.8 66"/>
+            <path d="M50 54 L50 78"/><path d="M50 54 L29.2 66"/><path d="M50 54 L29.2 42"/>
+          </g>
+          <path d="M50 22 C50 14 56 8 64 8 C64 16 58 22 50 22Z" fill="#C9D6B9" stroke="#7E9C6E"/>
+        </svg>
+      </div>
+      <h2 class="name">Mượt Mà</h2>
+      <div class="time">60 phút</div>
+      <p class="desc">Gội dưỡng sinh, ngâm canh gừng và xịt dưỡng hương bưởi, siêu phê khi vuốt tóc.</p>
+      <div class="price"><small>chỉ với</small><strong>110<em>K</em></strong></div>
+    </article>
+  </section>
+
+  <footer>
+    <div>
+      <div class="apply">Áp dụng</div>
+      <div class="apply-main">Khi bạn mua <em>liệu trình 10 buổi</em></div>
+    </div>
+    <div class="cta">
+      <div class="label">Đăng ký ngay</div>
+      <div class="phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F2C9A8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>
+        </svg>
+        0385 640 088
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
